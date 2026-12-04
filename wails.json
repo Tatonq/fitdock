@@ -7,7 +7,13 @@
   "frontend:dev:watcher": "npm run dev",
   "frontend:dev:serverUrl": "auto",
   "author": {
-    "name": "ตาต้น",
-    "email": "ststemzombie@gmail.com"
+    "name": "fitdock"
+  },
+  "info": {
+    "companyName": "fitdock",
+    "productName": "fitdock",
+    "productVersion": "0.1.0",
+    "comments": "ดูข้อมูลวิ่งจากนาฬิกา Garmin ผ่านสาย USB",
+    "copyright": "fitdock contributors"
   }
 }

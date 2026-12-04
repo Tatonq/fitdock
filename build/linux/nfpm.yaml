@@ -1,0 +1,29 @@
+# .deb package for fitdock. Values in ${...} come from the environment:
+#   VERSION      e.g. 0.1.0-alpha.1 (from scripts/version.sh)
+#   WEBKIT_DEP   libwebkit2gtk-4.1-0 (Ubuntu 24.04) or libwebkit2gtk-4.0-37 (22.04)
+# Build: nfpm pkg --config build/linux/nfpm.yaml --packager deb --target dist/
+name: fitdock
+arch: amd64
+platform: linux
+version: ${VERSION}
+version_schema: semver
+section: utils
+priority: optional
+maintainer: fitdock contributors
+description: |
+  ดูข้อมูลวิ่งจากนาฬิกา Garmin ผ่านสาย USB
+  Reads runs from a Garmin watch over USB. No account, data stays on this computer.
+homepage: https://github.com/Tatonq/fitdock
+license: Proprietary
+depends:
+  - ${WEBKIT_DEP}
+  - libgtk-3-0
+contents:
+  - src: build/bin/fitdock
+    dst: /usr/bin/fitdock
+    file_info:
+      mode: 0755
+  - src: build/linux/fitdock.desktop
+    dst: /usr/share/applications/fitdock.desktop
+  - src: build/appicon.png
+    dst: /usr/share/icons/hicolor/512x512/apps/fitdock.png

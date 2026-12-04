@@ -1,0 +1,115 @@
+name: release
+
+# Push a tag vX.Y.Z[-pre] to build every platform and create a DRAFT release.
+# A person checks docs/release.md 4.5 on real machines, then publishes.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  WAILS_VERSION: v2.17.1 # keep in step with go.mod
+  MAX_SETUP_MB: 20
+
+jobs:
+  build:
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { os: windows-latest, target: windows }
+          - { os: ubuntu-22.04, target: ubuntu22.04, tags: "", webkit: libwebkit2gtk-4.0, webkitrt: libwebkit2gtk-4.0-37 }
+          - { os: ubuntu-24.04, target: ubuntu24.04, tags: webkit2_41, webkit: libwebkit2gtk-4.1, webkitrt: libwebkit2gtk-4.1-0 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Version
+        shell: bash
+        run: bash scripts/version.sh "$GITHUB_REF_NAME" >> "$GITHUB_ENV"
+      - name: Stamp file version into wails.json
+        shell: bash
+        run: |
+          node -e 'const f="wails.json";const j=require("./"+f);j.info.productVersion=process.env.FILEVER;require("fs").writeFileSync(f,JSON.stringify(j,null,2)+"\n")'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev ${{ matrix.webkit }}-dev
+      - run: go install github.com/wailsapp/wails/v2/cmd/wails@${{ env.WAILS_VERSION }}
+      - name: Build
+        shell: bash
+        run: |
+          LDFLAGS="-X main.version=$VERSION -X main.commit=${GITHUB_SHA::7} -X main.date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            wails build -nsis -ldflags "$LDFLAGS"
+          else
+            wails build -tags "${{ matrix.tags }}" -ldflags "$LDFLAGS"
+          fi
+          mkdir -p dist
+
+      # ---- Windows: installer + portable zip -------------------------------------
+      - if: runner.os == 'Windows'
+        name: Package (Windows)
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem build/bin -Filter '*installer.exe' | Select-Object -First 1
+          Copy-Item $setup.FullName "dist/fitdock-$env:VERSION-windows-amd64-setup.exe"
+          Compress-Archive -Path build/bin/fitdock.exe -DestinationPath "dist/fitdock-$env:VERSION-windows-amd64-portable.zip"
+          $mb = (Get-Item "dist/fitdock-$env:VERSION-windows-amd64-setup.exe").Length / 1MB
+          Write-Host "setup.exe size: $([math]::Round($mb,1)) MB"
+          if ($mb -gt [double]$env:MAX_SETUP_MB) { throw "installer is $mb MB, limit $env:MAX_SETUP_MB MB" }
+      - if: runner.os == 'Windows'
+        name: Smoke test (silent install, run, uninstall)
+        shell: pwsh
+        run: |
+          $setup = "dist/fitdock-$env:VERSION-windows-amd64-setup.exe"
+          Start-Process $setup -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:ProgramFiles","${env:ProgramFiles(x86)}" -Recurse -Filter fitdock.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw "fitdock.exe not found after install" }
+          $p = Start-Process $exe.FullName -ArgumentList '--version' -Wait -NoNewWindow -PassThru -RedirectStandardOutput version.txt
+          Get-Content version.txt
+          if (-not (Select-String -Path version.txt -Pattern "fitdock $env:VERSION")) { throw "wrong version output" }
+          $un = Get-ChildItem $exe.DirectoryName -Filter 'uninstall*.exe' | Select-Object -First 1
+          if ($un) { Start-Process $un.FullName -ArgumentList '/S' -Wait }
+
+      # ---- Ubuntu: .deb --------------------------------------------------------
+      - if: runner.os == 'Linux'
+        name: Package (.deb)
+        run: |
+          go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.41.0
+          export WEBKIT_DEP=${{ matrix.webkitrt }}
+          nfpm pkg --config build/linux/nfpm.yaml --packager deb --target "dist/fitdock_${VERSION}_amd64-${{ matrix.target }}.deb"
+      - if: runner.os == 'Linux'
+        name: Smoke test (install, run, remove)
+        run: |
+          sudo apt-get install -y ./dist/*.deb
+          fitdock --version | tee version.txt
+          grep -q "fitdock $VERSION" version.txt
+          sudo apt-get remove -y fitdock
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.target }}
+          path: dist/*
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - name: Checksums
+        run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PRE=""
+          case "$GITHUB_REF_NAME" in *-*) PRE="--prerelease";; esac
+          gh release create "$GITHUB_REF_NAME" dist/* --draft $PRE --title "$GITHUB_REF_NAME" --generate-notes
