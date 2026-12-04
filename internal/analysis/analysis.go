@@ -190,13 +190,22 @@ func occurrences(a *fitx.Activity, stopped []bool) []Occurrence {
 		occ = []Occurrence{{StepIndex: -1, Intensity: fitx.IntActive, Repeat: 1, Start: a.Start, End: end,
 			DistanceM: a.DistanceM, ElapsedS: a.ElapsedS}}
 	} else {
+		// A lap without a step index inside a workout (e.g. a few metres after
+		// the last step) belongs to the step before it.
+		stepOf := make([]int, len(a.Laps))
+		for k, l := range a.Laps {
+			stepOf[k] = l.StepIndex
+			if stepOf[k] < 0 && k > 0 {
+				stepOf[k] = stepOf[k-1]
+			}
+		}
 		seen := map[int]int{}
 		for i := 0; i < len(a.Laps); {
 			j := i
-			for j+1 < len(a.Laps) && a.Laps[j+1].StepIndex == a.Laps[i].StepIndex {
+			for j+1 < len(a.Laps) && stepOf[j+1] == stepOf[i] {
 				j++
 			}
-			o := Occurrence{StepIndex: a.Laps[i].StepIndex, Intensity: a.Laps[i].Intensity,
+			o := Occurrence{StepIndex: stepOf[i], Intensity: a.Laps[i].Intensity,
 				Start: a.Laps[i].Start, End: a.Laps[j].End()}
 			for k := i; k <= j; k++ {
 				o.DistanceM += a.Laps[k].DistanceM

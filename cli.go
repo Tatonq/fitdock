@@ -26,6 +26,12 @@ func runCLI(args []string, out io.Writer) (handled bool, code int) {
 	case "--version", "-v":
 		fmt.Fprintf(out, "fitdock %s (commit %s, built %s)\n", version, commit, date)
 		return true, 0
+	case "--import":
+		if len(args) < 2 {
+			fmt.Fprintln(out, "usage: fitdock --import <folder with .fit files>")
+			return true, 2
+		}
+		return true, importCmd(args[1], out)
 	case "--selftest":
 		if len(args) < 2 {
 			fmt.Fprintln(out, "usage: fitdock --selftest <folder with .fit files>")
@@ -34,6 +40,31 @@ func runCLI(args []string, out io.Writer) (handled bool, code int) {
 		return true, selftest(args[1], out)
 	}
 	return false, 0
+}
+
+// importCmd imports a folder into the user's library without opening a window.
+func importCmd(dir string, out io.Writer) int {
+	libDir, err := store.DefaultDir()
+	if err != nil {
+		fmt.Fprintln(out, "error:", err)
+		return 1
+	}
+	s, err := store.Open(libDir)
+	if err != nil {
+		fmt.Fprintln(out, "error:", err)
+		return 1
+	}
+	defer s.Close()
+	r, err := device.ImportFolder(s, dir)
+	if err != nil {
+		fmt.Fprintln(out, "error:", err)
+		return 1
+	}
+	fmt.Fprintf(out, "library %s: new=%d duplicate=%d other=%d failed=%d\n", libDir, r.New, r.Duplicate, r.Other, r.Failed)
+	for _, e := range r.Errors {
+		fmt.Fprintln(out, "  failed:", e)
+	}
+	return 0
 }
 
 // selftest imports a folder into a throwaway library twice and checks that
@@ -73,7 +104,7 @@ func selftest(dir string, out io.Writer) int {
 		fmt.Fprintln(out, "FAIL: no activity imported")
 		ok = false
 	}
-	if second.New != 0 || second.Duplicate != first.New {
+	if second.New != 0 || second.Other != 0 {
 		fmt.Fprintln(out, "FAIL: second import was not idempotent")
 		ok = false
 	}

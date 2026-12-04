@@ -216,3 +216,11 @@ func TestGoldenSplitsCoverDistance(t *testing.T) {
 		t.Fatalf("splits: %d covering %.1f m, activity %.1f m", len(res.Splits), d, a.DistanceM)
 	}
 }
+
+func TestTrailingLapJoinsLastStep(t *testing.T) {
+	res := Analyze(load(t, "2026-12-02-18-03-51.fit"), config.Default())
+	last := res.Occurrences[len(res.Occurrences)-1]
+	if len(res.Occurrences) != 6 || last.Intensity != fitx.IntCooldown || last.StepIndex != 4 {
+		t.Fatalf("occurrences = %d, last = %+v", len(res.Occurrences), last)
+	}
+}

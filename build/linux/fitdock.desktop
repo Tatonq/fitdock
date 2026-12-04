@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=fitdock
+Comment=ดูข้อมูลวิ่งจากนาฬิกา Garmin
+Exec=fitdock
+Icon=fitdock
+Terminal=false
+Categories=Utility;Sports;
