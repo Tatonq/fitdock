@@ -143,7 +143,7 @@ Training Readiness, การนอน, HRV status, กราฟ VO2max ย้�
 | โปรแกรม | **Wails v2** (Go) | ใช้ WebView2 ที่มากับ Windows ไม่แบก Chrome ทั้งตัว RAM น้อย ไฟล์เล็ก ทีมเขียน Go อยู่แล้ว |
 | หน้าจอ | React + Vite + TypeScript + Tailwind + shadcn | ชุดเดียวกับ core-ui |
 | กราฟ | uPlot | เบาและเร็ว รับข้อมูลรายวินาทีหลายพันจุดได้ |
-| ถอด .fit | `github.com/tormoder/fit` | ไลบรารี Go ที่ใช้กันแพร่หลาย |
+| ถอด .fit | `github.com/muktihari/fit` | อ่านได้ครบทุก message รวม workout step (ทดสอบกับไฟล์ Forerunner 265 แล้ว) |
 | ฐานข้อมูล | SQLite ผ่าน `modernc.org/sqlite` | pure Go ไม่ต้องใช้ cgo คอมไพล์ข้ามไป Windows ได้ง่าย |
 | อ่านนาฬิกา Windows | Windows Portable Devices (WPD) API ผ่าน `go-ole` | ไม่ต้องลงไดรเวอร์เพิ่ม ไม่ใช้ PowerShell |
 | อ่านนาฬิกา Ubuntu | อ่านจาก GVFS (`/run/user/<uid>/gvfs/mtp:host=…`) | ทดสอบแล้วกับ Forerunner 265 |

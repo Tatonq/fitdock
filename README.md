@@ -41,7 +41,7 @@ Data field บนนาฬิกา (Connect IQ) ที่เตือนระ�
 | โปรแกรม | [Wails v2](https://wails.io) (Go) |
 | หน้าจอ | React + Vite + TypeScript + Tailwind + shadcn |
 | กราฟ | uPlot |
-| ถอดไฟล์ .fit | [`tormoder/fit`](https://github.com/tormoder/fit) |
+| ถอดไฟล์ .fit | [`muktihari/fit`](https://github.com/muktihari/fit) |
 | ฐานข้อมูล | SQLite (`modernc.org/sqlite`) |
 | อ่านนาฬิกา | Windows: Windows Portable Devices API · Ubuntu: GVFS |
 
@@ -51,7 +51,7 @@ Data field บนนาฬิกา (Connect IQ) ที่เตือนระ�
 
 ### ต้องมี
 
-- Go 1.25+
+- Go 1.26+ (ตาม `go.mod`)
 - Node.js 22+
 - Wails CLI
   ```bash

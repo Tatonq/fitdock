@@ -10,13 +10,40 @@ branch: `feature/01-core`
 
 ## ผู้ดูแลเตรียมไว้ก่อน (codex ไม่มีเน็ต)
 1. ตั้งโปรเจกต์ Wails แบบ React + TypeScript ที่ root ของ repo (`wails init -n fitdock -t react-ts` แล้วย้ายไฟล์ขึ้น root) และ `npm install` ใน `frontend/`
-2. `go get github.com/tormoder/fit modernc.org/sqlite` แล้ว `go mod tidy`
+2. `go get github.com/muktihari/fit modernc.org/sqlite` แล้ว `go mod tidy`
 3. คัดลอกไฟล์ตัวอย่างลง `testdata/local/` (ถูก ignore):
    - `2026-12-02-18-03-51.fit` (MP 2×4 มี workout)
    - `2026-11-29-05-13-45.fit` (รันยาวที่หยุดหลายครั้ง)
    - `2026-12-01-17-35-50.fit` (รันเบา)
    - ไฟล์ตัดครึ่ง: `head -c 20000 2026-12-02-18-03-51.fit > truncated.fit`
 4. ยืนยันว่า `go build ./...` ผ่านก่อนส่งงาน
+
+**สถานะการเตรียม (4 ธ.ค. 2026):** ข้อ 1–4 ทำแล้ว [ยืนยันแล้ว] บน branch `feature/01-core` · `tools.go` (build tag `tools`) ปักไลบรารีไว้ใน `go.mod` ให้ลบเมื่อโค้ดจริง import แล้ว
+
+## ไลบรารี .fit: ใช้ `github.com/muktihari/fit` v0.28.7 [ยืนยันแล้ว 4 ธ.ค. 2026]
+
+ตัดสินแล้ว ห้าม codex เปลี่ยนไลบรารีเอง
+
+**ทำไม:** ลอง `tormoder/fit v0.15.0` แล้ว ค่าตรงแต่ `fit.ActivityFile` ไม่มี `workout_step` จึงทำหน้าแผนเทียบของจริงไม่ได้ ส่วน `muktihari/fit` อ่านได้ครบ
+
+**วิธีใช้ที่ทดลองแล้ว:** `decoder.New(f)` → วน `dec.Next()` / `dec.Decode()` → `filedef.NewActivity(fit.Messages...)` ได้ `Sessions`, `Laps`, `Records`, `WorkoutSteps`, `FileId`
+
+**ผลที่ได้กับไฟล์ตัวอย่าง:**
+
+| ไฟล์ | ผล |
+|---|---|
+| `2026-12-02-18-03-51.fit` | ระยะ 11641.54 · HR 155/172 · 15 lap · 4431 record · lap index 2–4 = 350.301 / 353.335 / 334.558 วินาที · ถอดใน ~17 ms |
+| | step 0 `Warmup 12 min` (warmup) · step 1 `Rep 1360s 155-170bpm` (active, heart_rate 155–170) · step 2 `Jog 400s` (recovery) · step 3 repeat 2 รอบ · step 4 `Cooldown 5 min` |
+| `2026-11-29-05-13-45.fit` | ระยะ 16262.33 · 18 lap · 4 step (มี step MP ที่วิ่งไม่ถึงเพราะหยุดก่อน) |
+| `2026-12-01-17-35-50.fit` | ระยะ 5247.89 · 9 lap · step 1 `Run 3200s 120-158bpm` (heart_rate 120–158) |
+| `truncated.fit` | คืน error `decode message [byte pos: 19949]: EOF` ไม่ panic |
+| ทุกไฟล์ | `FileId.SerialNumber` = 3528758183 |
+
+**ข้อควรระวังจากผลจริง:**
+- `DurationValue` ของขั้นแบบเวลาเป็น **มิลลิวินาที** (`1360000` = 1360 วินาที)
+- ค่าที่ไม่มีข้อมูลเป็น sentinel เช่น `4294967295` สำหรับ uint32 และ `...Invalid(255)` ต้องแปลงเป็น "ไม่มีค่า" ไม่ใช่ตัวเลข
+- `CustomTargetValueLow/High` ของเป้า HR ได้ค่า 155 / 170 ตรงกับชื่อขั้น ตามสเปก FIT ค่า HR แบบ bpm อาจถูกบวก 100 ให้เช็กกับทั้ง 3 ไฟล์ว่าตรงชื่อขั้นทุกครั้ง ถ้าเจอค่าที่ไม่ตรง ให้หยุดแล้วรายงาน
+- ขั้น repeat (`repeat_until_steps_cmplt`) ต้องคลี่เป็นลำดับขั้นจริงก่อนจับคู่กับ lap
 
 ## ขอบเขต
 
