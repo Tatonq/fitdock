@@ -30,7 +30,7 @@ export function NotesPage({ serial }: { serial: string }) {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <h1 className="text-xl font-bold">บันทึกนอกนาฬิกา</h1>
-      <p className="text-sm text-stone-600">เรื่องที่นาฬิกาไม่รู้แต่ทำให้ตัวเลขเปลี่ยน เช่น ป่วย บริจาคเลือด เดินทาง · แสดงในหน้าแนวโน้มตามสัปดาห์</p>
+      <p className="text-sm text-stone-600">จดเรื่องที่นาฬิกาไม่รู้แต่มีผลกับตัวเลข เช่น ป่วย บริจาคเลือด เดินทาง บันทึกจะขึ้นในหน้าแนวโน้มของสัปดาห์นั้น</p>
       <Card title={edit.id ? 'แก้บันทึก' : 'เพิ่มบันทึก'}>
         <div className="flex flex-wrap items-end gap-2">
           <label className="text-xs text-stone-500">วันที่<input type="date" value={edit.date} onChange={(e) => setEdit(new store.Note({ ...edit, date: e.target.value }))} className="mt-1 block rounded border border-stone-300 p-1 text-sm" /></label>
@@ -40,10 +40,10 @@ export function NotesPage({ serial }: { serial: string }) {
             </select>
           </label>
           <label className="min-w-60 flex-1 text-xs text-stone-500">รายละเอียด<input value={edit.text} onChange={(e) => setEdit(new store.Note({ ...edit, text: e.target.value }))} className="mt-1 block w-full rounded border border-stone-300 p-1 text-sm" /></label>
-          <Button onClick={save} disabled={!serial}>{edit.id ? 'บันทึกการแก้' : 'เพิ่ม'}</Button>
+          <Button onClick={save} disabled={!serial}>{edit.id ? 'บันทึก' : 'เพิ่ม'}</Button>
           {edit.id > 0 && <Button variant="ghost" onClick={() => setEdit(new store.Note({ id: 0, deviceSerial: serial, date: ymd(new Date()), category: categories[0], text: '' }))}>ยกเลิก</Button>}
         </div>
-        {!serial && <div className="mt-2 text-xs text-stone-500">นำเข้ารันก่อน เพื่อให้มีนาฬิกาให้ผูกบันทึก</div>}
+        {!serial && <div className="mt-2 text-xs text-stone-500">ต้องนำเข้ารันจากนาฬิกาก่อน จึงจะเพิ่มบันทึกได้</div>}
         <ErrorBox error={saveError} />
       </Card>
       <ErrorBox error={error} />

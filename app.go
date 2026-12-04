@@ -347,7 +347,7 @@ func (a *App) ExportDevice(serial string) (string, error) {
 	}
 	serial = a.serial(serial)
 	if serial == "" {
-		return "", errors.New("ยังไม่มีนาฬิกาในคลัง")
+		return "", errors.New("ยังไม่มีข้อมูลนาฬิกาในโปรแกรม นำเข้ารันก่อน")
 	}
 	path, err := runtime.SaveFileDialog(a.ctx, runtime.SaveDialogOptions{
 		Title: "ส่งออกไฟล์ .fit", DefaultFilename: "fitdock-" + serial + ".zip"})
@@ -372,7 +372,7 @@ func (a *App) DeleteDevice(serial string) error {
 		return err
 	}
 	if serial == "" {
-		return errors.New("ต้องระบุนาฬิกา")
+		return errors.New("ไม่ได้เลือกนาฬิกา")
 	}
 	a.mu.Lock()
 	a.effMemo = map[[3]int64]*EffPoint{}

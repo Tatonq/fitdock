@@ -183,7 +183,7 @@ func buildWeeks(rows []store.ActivityRow, sched []fitx.ScheduleEntry) []Week {
 		}
 	}
 	for _, e := range sched {
-		w := get(e.Date)
+		w := get(time.Date(e.Date.Year(), e.Date.Month(), e.Date.Day(), 12, 0, 0, 0, time.Local))
 		w.Scheduled++
 		if e.Completed {
 			w.Completed++
@@ -272,10 +272,10 @@ func buildPlanWeek(monday time.Time, sched []fitx.ScheduleEntry, names map[uint3
 			}
 		}
 		if p.Name == "" && p.Status == "done" {
-			p.Name = "วิ่งตามแผน (ไม่มีชื่อ workout ในนาฬิกา)"
+			p.Name = "วิ่งตามแผนแล้ว (นาฬิกาไม่ได้บันทึกชื่อ workout)"
 		}
 		if p.Name == "" {
-			p.Name = "workout (ไม่มีไฟล์ในนาฬิกา)"
+			p.Name = "workout ที่ไม่รู้ชื่อ (ไฟล์ไม่อยู่ในนาฬิกา)"
 		}
 		out = append(out, p)
 	}
@@ -288,7 +288,7 @@ func buildPlanWeek(monday time.Time, sched []fitx.ScheduleEntry, names map[uint3
 			if !used[r.ID] {
 				name := r.WorkoutName
 				if name == "" {
-					name = "วิ่ง (ไม่ได้อยู่ในแผน)"
+					name = "วิ่งนอกแผน"
 				}
 				out = append(out, PlanDay{Date: d, Name: name, Status: "extra", ActivityID: r.ID})
 			}

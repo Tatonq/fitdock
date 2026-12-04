@@ -7,7 +7,7 @@ import { useAsync } from '../lib/useAsync'
 const status: Record<string, { label: string; tone: Tone }> = {
   done: { label: 'ทำแล้ว', tone: 'good' },
   skipped: { label: 'ข้าม', tone: 'bad' },
-  upcoming: { label: 'เหลือ', tone: 'neutral' },
+  upcoming: { label: 'ยังไม่ถึง', tone: 'neutral' },
   extra: { label: 'นอกแผน', tone: 'info' },
 }
 
@@ -25,7 +25,7 @@ export function PlanPage({ serial, onOpenRun }: { serial: string; onOpenRun: (id
         <Button variant="outline" onClick={() => shift(7)}>สัปดาห์หน้า →</Button>
       </div>
       <ErrorBox error={error} />
-      {!loading && data?.length === 0 && <Empty>สัปดาห์นี้ไม่มีแผนหรือรันในคลัง · ตารางซ้อมมาจาก Schedule.fit ในนาฬิกา (ดึงรันใหม่เพื่ออัปเดต)</Empty>}
+      {!loading && data?.length === 0 && <Empty>สัปดาห์นี้ยังไม่มีแผนหรือรัน ตารางซ้อมอ่านจากนาฬิกา กดดึงรันใหม่ที่หน้านำเข้าเพื่ออัปเดต</Empty>}
       {!!data?.length && (
         <Card>
           <ul className="divide-y divide-stone-100">
@@ -40,7 +40,7 @@ export function PlanPage({ serial, onOpenRun }: { serial: string; onOpenRun: (id
           </ul>
         </Card>
       )}
-      <p className="text-xs text-stone-500">อ่านอย่างเดียว · สร้างหรือย้ายวัน workout ทำใน Garmin Connect แล้วซิงก์เข้านาฬิกา</p>
+      <p className="text-xs text-stone-500">หน้านี้ดูได้อย่างเดียว ถ้าจะสร้างหรือย้ายวัน workout ให้ทำใน Garmin Connect แล้วซิงก์เข้านาฬิกา</p>
     </div>
   )
 }

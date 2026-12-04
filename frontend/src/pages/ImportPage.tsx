@@ -9,7 +9,7 @@ function ResultBox({ r }: { r: device.Result }) {
   return (
     <div className="mt-3 rounded-md bg-stone-50 p-3 text-sm">
       <div>
-        รันใหม่ <b>{r.new}</b> · มีอยู่แล้ว <b>{r.duplicate}</b> · ไฟล์ workout/ตาราง/ยอดรวม <b>{r.other}</b> · เสีย <b>{r.failed}</b>
+        รันใหม่ <b>{r.new}</b> · มีในโปรแกรมแล้ว <b>{r.duplicate}</b> · อัปเดตแผนและยอดรวม <b>{r.other}</b> ไฟล์ · อ่านไม่ได้ <b>{r.failed}</b>
       </div>
       {r.errors?.length > 0 && (
         <ul className="mt-2 list-disc pl-5 text-xs text-red-700">
@@ -57,7 +57,7 @@ export function ImportPage({ dropResult, onImported }: { dropResult: device.Resu
         {watches == null && <div className="text-sm text-stone-500">กำลังค้นหา…</div>}
         {watches?.length === 0 && (
           <div className="text-sm text-stone-600">
-            ไม่เจอนาฬิกา ลองตรวจว่า:
+            ไม่เจอนาฬิกา ลองเช็กว่า
             <ul className="mt-1 list-disc pl-5">
               <li>ใช้สายที่มากับนาฬิกา (บางสายชาร์จได้อย่างเดียว)</li>
               <li>ปลดล็อกนาฬิกา และตั้ง USB Mode เป็น MTP</li>
@@ -87,7 +87,7 @@ export function ImportPage({ dropResult, onImported }: { dropResult: device.Resu
       </Card>
 
       <Card title="จากโฟลเดอร์หรือไฟล์">
-        <p className="mb-3 text-sm text-stone-600">เลือกโฟลเดอร์ที่มีไฟล์ .fit (เช่น สำเนาโฟลเดอร์ GARMIN) หรือ<b>ลากไฟล์ .fit มาวางที่หน้าต่างนี้</b></p>
+        <p className="mb-3 text-sm text-stone-600">เลือกโฟลเดอร์ที่มีไฟล์ .fit เช่น โฟลเดอร์ GARMIN ที่คัดลอกมา หรือ<b>ลากไฟล์ .fit มาวางที่หน้าต่างนี้</b></p>
         <Button variant="outline" onClick={() => run(ImportFolder)} disabled={busy}><FolderOpen size={14} />เลือกโฟลเดอร์…</Button>
       </Card>
 

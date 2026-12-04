@@ -133,3 +133,19 @@ func TestSeriesIsBounded(t *testing.T) {
 }
 
 func analysisFlag(info bool) analysis.Flag { return analysis.Flag{Kind: "x", Info: info} }
+
+// A plan entry stores its calendar day in UTC fields; in a zone west of UTC it
+// must still land in the same Monday-Sunday week (here Monday 30 Nov).
+func TestWeeksScheduleDayInWesternZone(t *testing.T) {
+	loc, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Skip("tzdata missing")
+	}
+	old := time.Local
+	time.Local = loc
+	defer func() { time.Local = old }()
+	weeks := buildWeeks(nil, []fitx.ScheduleEntry{{Date: time.Date(2026, 11, 30, 0, 0, 0, 0, time.UTC)}})
+	if len(weeks) != 1 || weeks[0].Start != "2026-11-30" || weeks[0].Scheduled != 1 {
+		t.Fatalf("weeks = %+v", weeks)
+	}
+}

@@ -122,7 +122,7 @@ function PlanVsActual({ d, units }: { d: main.ActivityDetail; units: 'km' | 'mi'
     <Card title={`แผน ${d.plannedS ? duration(d.plannedS) : ''}`}>
       <table className="w-full">
         <thead>
-          <tr><Th>ขั้น</Th><Th>เป้า</Th><Th right>ระยะ</Th><Th right>pace</Th><Th right>HR เฉลี่ย</Th><Th right>ในเป้า</Th><Th>ป้าย</Th></tr>
+          <tr><Th>ขั้น</Th><Th>เป้า</Th><Th right>ระยะ</Th><Th right>pace</Th><Th right>HR เฉลี่ย</Th><Th right>อยู่ในเป้า</Th><Th>ป้าย</Th></tr>
         </thead>
         <tbody>
           {d.occurrences.map((o, i) => {
@@ -187,7 +187,7 @@ function Charts({ id }: { id: number }) {
           <Chart options={c.opts} data={c.data} height={180} />
         </Card>
       ))}
-      {built && <div className="text-xs text-stone-500">ลากเพื่อซูม ดับเบิลคลิกเพื่อดูทั้งหมด · กราฟทั้ง 3 เลื่อนเคอร์เซอร์พร้อมกัน</div>}
+      {built && <div className="text-xs text-stone-500">ลากบนกราฟเพื่อซูม ดับเบิลคลิกเพื่อกลับไปดูทั้งรัน เคอร์เซอร์ของทั้ง 3 กราฟเลื่อนไปด้วยกัน</div>}
     </div>
   )
 }

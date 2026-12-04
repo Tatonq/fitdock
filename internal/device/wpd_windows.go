@@ -297,7 +297,7 @@ func (d *wpdDevice) findGarmin() error {
 			return nil
 		}
 	}
-	return errors.New("ไม่เจอโฟลเดอร์ GARMIN ในนาฬิกา")
+	return errors.New("เปิดนาฬิกาได้แต่ไม่เจอโฟลเดอร์ GARMIN")
 }
 
 // read copies one object into w. IPortableDeviceResources: 5 GetStream. IStream: 3 Read.

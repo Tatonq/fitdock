@@ -9,10 +9,10 @@ describe('FlagBadge', () => {
   it.each([
     ['stops', 'หยุด 9 ครั้ง', { count: 9 }],
     ['hr_over', 'HR เกินเป้า', {}],
-    ['rest_no_drop', 'พักไม่ลง', {}],
-    ['short_rep', 'ระยะขาด', { info: true }],
-    ['under_plan', 'ต่ำกว่าแผน', {}],
-    ['over_plan', 'เกินแผน', {}],
+    ['rest_no_drop', 'HR ไม่ลงตอนพัก', {}],
+    ['short_rep', 'ระยะสั้นลง', { info: true }],
+    ['under_plan', 'วิ่งน้อยกว่าแผน', {}],
+    ['over_plan', 'วิ่งเกินแผน', {}],
   ])('renders %s as %s', (kind, label, extra) => {
     render(<FlagBadge flag={flag(kind, extra)} />)
     const el = screen.getByText(label)

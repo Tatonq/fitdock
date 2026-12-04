@@ -55,7 +55,7 @@ export function TrendsPage({ serial, units, reloadKey }: { serial: string; units
         <Card title="รายสัปดาห์ (16 สัปดาห์ล่าสุด)">
           <table className="w-full">
             <thead>
-              <tr><Th>สัปดาห์</Th><Th>ระยะ</Th><Th right>รัน</Th><Th right>เวลา</Th><Th right>TE รวม</Th><Th right>ป้ายเตือน</Th><Th right>ตามแผน</Th><Th>บันทึก</Th></tr>
+              <tr><Th>สัปดาห์</Th><Th>ระยะ</Th><Th right>รัน</Th><Th right>เวลา</Th><Th right>TE รวม</Th><Th right>ป้ายเตือน</Th><Th right>ทำตามแผน</Th><Th>บันทึก</Th></tr>
             </thead>
             <tbody>
               {recent.map((w) => (
@@ -80,8 +80,8 @@ export function TrendsPage({ serial, units, reloadKey }: { serial: string; units
         </Card>
       )}
       <Card title={`ประสิทธิภาพ: pace เฉลี่ยตอน HR ${settings.data?.effLow ?? ''}–${settings.data?.effHigh ?? ''}`}>
-        {effChart ? <Chart options={effChart.opts} data={effChart.data} height={240} /> : <div className="text-sm text-stone-500">ต้องมีอย่างน้อย 2 รันที่วิ่งอยู่ในช่วง HR นี้ไม่น้อยกว่า 2 นาที</div>}
-        <p className="mt-2 text-xs text-stone-500">จุดสูงขึ้น = วิ่งเร็วขึ้นที่ HR เท่าเดิม · แยกเช้า/เย็นเพราะอากาศต่างกันมาก · เปลี่ยนช่วง HR ได้ที่หน้าตั้งค่า</p>
+        {effChart ? <Chart options={effChart.opts} data={effChart.data} height={240} /> : <div className="text-sm text-stone-500">ต้องมีอย่างน้อย 2 รันที่ HR อยู่ในช่วงนี้รวมกันเกิน 2 นาที</div>}
+        <p className="mt-2 text-xs text-stone-500">จุดยิ่งสูงแปลว่าวิ่งเร็วขึ้นที่ HR เท่าเดิม แยกสีเช้ากับเย็นเพราะอุณหภูมิต่างกันมาก เปลี่ยนช่วง HR ได้ที่หน้าตั้งค่า</p>
       </Card>
     </div>
   )

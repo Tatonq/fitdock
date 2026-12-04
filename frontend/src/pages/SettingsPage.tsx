@@ -45,7 +45,7 @@ export function SettingsPage({ devices, onChanged }: { devices: store.Device[]; 
     setConfirm(null)
     try {
       await DeleteDevice(serial)
-      setMsg('ลบข้อมูลในโปรแกรมแล้ว (ไฟล์ในนาฬิกาไม่ถูกแตะ)')
+      setMsg('ลบข้อมูลในโปรแกรมแล้ว ไฟล์ในนาฬิกายังอยู่ครบ')
       onChanged()
     } catch (e) {
       setError(e)

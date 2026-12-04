@@ -405,7 +405,7 @@ func flags(res *Result, r config.Rules) []Flag {
 		if o.TargetHigh > 0 && o.MovingS > 0 {
 			if f := o.AboveS / o.MovingS; f > r.HROverFraction {
 				out = append(out, Flag{Kind: FlagHROver, Occurrence: i, Value: f,
-					Message: fmt.Sprintf("HR เกินเป้า %d bpm %.0f%% ของเวลา", o.TargetHigh, f*100)})
+					Message: fmt.Sprintf("HR สูงกว่า %d bpm นาน %.0f%% ของเวลาในช่วงนี้", o.TargetHigh, f*100)})
 			}
 		}
 		if o.Intensity == fitx.IntRecovery && i > 0 {
@@ -413,7 +413,7 @@ func flags(res *Result, r config.Rules) []Flag {
 			if prev.Intensity == fitx.IntActive && prev.EndHR > 0 && o.MinHR > 0 {
 				if drop := prev.EndHR - o.MinHR; drop < r.RestMinDrop {
 					out = append(out, Flag{Kind: FlagRestNoDrop, Occurrence: i, Value: float64(drop),
-						Message: fmt.Sprintf("พักไม่ลง: HR ลดแค่ %d bpm (%d → ต่ำสุด %d)", drop, prev.EndHR, o.MinHR)})
+						Message: fmt.Sprintf("ช่วงพัก HR ลงแค่ %d bpm (จาก %d เหลือต่ำสุด %d)", drop, prev.EndHR, o.MinHR)})
 				}
 			}
 		}
@@ -423,7 +423,7 @@ func flags(res *Result, r config.Rules) []Flag {
 				if p.StepIndex == o.StepIndex {
 					if p.DistanceM > 0 && o.DistanceM < p.DistanceM*(1-r.ShortRepFraction) {
 						out = append(out, Flag{Kind: FlagShortRep, Info: true, Occurrence: i, Value: p.DistanceM - o.DistanceM,
-							Message: fmt.Sprintf("ระยะขาด %.0f ม. เทียบรอบก่อน", p.DistanceM-o.DistanceM)})
+							Message: fmt.Sprintf("ได้ระยะน้อยกว่ารอบก่อน %.0f ม.", p.DistanceM-o.DistanceM)})
 					}
 					break
 				}
@@ -434,7 +434,7 @@ func flags(res *Result, r config.Rules) []Flag {
 	unit := ""
 	switch {
 	case res.PlannedS > 0:
-		actual, planned, unit = res.MovingS, res.PlannedS, "เวลา"
+		actual, planned, unit = res.MovingS, res.PlannedS, "เวลาวิ่ง"
 	case res.PlannedM > 0:
 		for _, o := range res.Occurrences {
 			actual += o.DistanceM
@@ -446,10 +446,10 @@ func flags(res *Result, r config.Rules) []Flag {
 		switch {
 		case dev < -r.PlanDeviationFraction:
 			out = append(out, Flag{Kind: FlagUnderPlan, Occurrence: -1, Value: dev,
-				Message: fmt.Sprintf("วิ่งต่ำกว่าแผน: %sน้อยกว่าแผน %.0f%%", unit, -dev*100)})
+				Message: fmt.Sprintf("%sน้อยกว่าแผน %.0f%%", unit, -dev*100)})
 		case dev > r.PlanDeviationFraction:
 			out = append(out, Flag{Kind: FlagOverPlan, Occurrence: -1, Value: dev,
-				Message: fmt.Sprintf("วิ่งเกินแผน: %sมากกว่าแผน %.0f%%", unit, dev*100)})
+				Message: fmt.Sprintf("%sมากกว่าแผน %.0f%%", unit, dev*100)})
 		}
 	}
 	return out

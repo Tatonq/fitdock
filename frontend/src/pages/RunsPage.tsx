@@ -30,7 +30,7 @@ export function RunsPage({ serial, units, reloadKey, onOpen, onImport }: {
       <ErrorBox error={error} />
       {!loading && data?.length === 0 && (
         <Empty>
-          ยังไม่มีรันในคลัง <Button variant="outline" className="ml-2" onClick={onImport}>ไปที่หน้านำเข้า</Button>
+          ยังไม่มีรันในโปรแกรม <Button variant="outline" className="ml-2" onClick={onImport}>ไปที่หน้านำเข้า</Button>
         </Empty>
       )}
       {!!data?.length && (

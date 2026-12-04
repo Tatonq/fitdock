@@ -1,98 +1,100 @@
 # fitdock
 
-โปรแกรมเดสก์ท็อปสำหรับดูข้อมูลวิ่งจากนาฬิกา Garmin แค่เสียบสาย USB
-ไม่ต้องล็อกอิน Garmin Connect และข้อมูลไม่ออกจากเครื่อง
+โปรแกรมดูข้อมูลวิ่งจากนาฬิกา Garmin แค่เสียบสาย USB ไม่ต้องล็อกอิน Garmin Connect และข้อมูลอยู่ในเครื่องคุณเท่านั้น
 
-> **สถานะ:** กำลังออกแบบ ยังไม่มีโค้ด ดูสเปกเต็มที่ [`docs/spec.md`](docs/spec.md) และแผน release / การทดสอบที่ [`docs/release.md`](docs/release.md)
+> **สถานะ:** 0.1.0-alpha ใช้งานได้บน Ubuntu แล้ว ส่วนดึงข้อมูลจากนาฬิกาบน Windows กับ data field บนนาฬิกายังไม่ได้ทดสอบกับของจริง
+> สเปกอยู่ที่ [`docs/spec.md`](docs/spec.md) แผน release และการทดสอบอยู่ที่ [`docs/release.md`](docs/release.md)
 
 fitdock ไม่ได้เป็นของ Garmin และไม่ได้รับการรับรองจาก Garmin
 
----
+## ทำอะไรได้
 
-## ทำอะไรได้ (ตามแผน)
+- เสียบนาฬิกาแล้วกด "ดึงรันใหม่" ปุ่มเดียว หรือเลือกโฟลเดอร์ หรือลากไฟล์ `.fit` มาวางที่หน้าต่าง
+- ดูแต่ละรันได้ละเอียด: split รายกม. และราย lap, กราฟ pace / HR / cadence, ท่าวิ่ง, จดความรู้สึกและ RPE
+- เทียบเป้าของ workout ในนาฬิกากับที่วิ่งได้จริงทีละขั้น
+- ป้ายเตือนเมื่อหยุดวิ่งระหว่างทาง, HR เกินเป้า, HR ไม่ลงตอนพัก, วิ่งน้อยหรือเกินแผน
+- ดูระยะรายสัปดาห์เทียบแผน และดูว่าที่ HR เดิม คุณวิ่งเร็วขึ้นหรือช้าลง (แยกรันเช้ากับเย็น)
+- เวลาที่เร็วที่สุดของ 1, 5, 10 กม. และฮาล์ฟ คำนวณจากข้อมูลรายวินาที
+- จดเรื่องที่นาฬิกาไม่รู้ เช่น ป่วย บริจาคเลือด เดินทาง แล้วดูคู่กับตัวเลขรายสัปดาห์
+- คอมเครื่องเดียวใช้ได้หลายคน ข้อมูลแยกตามหมายเลขนาฬิกาเอง
 
-- **ดึงรันจากนาฬิกา** เสียบสายแล้วกดปุ่มเดียว หรือเลือกโฟลเดอร์ / ลากไฟล์ `.fit` มาวาง
-- **ดูรายละเอียดรัน** split รายกม. กราฟ pace / HR / cadence ท่าวิ่ง และแผนที่ (เปิดเองได้)
-- **แผนเทียบของจริง** เทียบเป้าของ workout ในนาฬิกากับที่วิ่งได้ทีละขั้น
-- **ป้ายเตือน** หยุดวิ่งกี่ครั้ง, HR เกินเป้า, ช่วงพักที่ HR ไม่ลง
-- **แนวโน้ม** ระยะรายสัปดาห์เทียบแผน และ pace ที่ HR เดียวกันเปลี่ยนไปยังไง
-- **สถิติ** best effort 1 / 5 / 10 / 21.1 กม. คำนวณจากข้อมูลจริง
-- **บันทึกนอกนาฬิกา** เช่น ป่วย, บริจาคเลือด, เดินทาง แสดงบนกราฟ
-- **หลายคนใช้เครื่องเดียว** แยกข้อมูลตามหมายเลขนาฬิกาอัตโนมัติ
+ยังไม่ทำ: ล็อกอิน Garmin Connect, ซิงก์ขึ้นคลาวด์, เขียนไฟล์ลงนาฬิกา, แผนที่
 
-### ไม่ทำในเวอร์ชันแรก
-ล็อกอิน Garmin Connect, ซิงก์ขึ้นคลาวด์, เขียนไฟล์ลงนาฬิกา
-
-Data field บนนาฬิกา (Connect IQ) ที่เตือนระหว่างวิ่ง มีสเปกแยกที่ [`docs/watch-datafield.md`](docs/watch-datafield.md)
+มี data field สำหรับนาฬิกา (Connect IQ) ที่เตือนเรื่อง HR ระหว่างวิ่งอยู่ใน [`watch/`](watch/) สเปกอยู่ที่ [`docs/watch-datafield.md`](docs/watch-datafield.md)
 
 ## รองรับ
 
 | | |
 |---|---|
-| ระบบ | Windows 10 / 11, Ubuntu |
-| นาฬิกา | ทดสอบแล้วกับ Forerunner 265 รุ่นอื่นที่ต่อแบบ MTP น่าจะใช้ได้แต่ยังไม่ได้ทดสอบ |
+| ระบบ | Windows 10 / 11, Ubuntu 22.04 / 24.04 |
+| นาฬิกา | ทดสอบกับ Forerunner 265 แล้ว รุ่นอื่นที่ต่อแบบ MTP น่าจะใช้ได้แต่ยังไม่ได้ลอง |
 
-ข้อมูลที่อ่านจากนาฬิกาได้มีแค่ที่เก็บในตัวเครื่อง Training Readiness, การนอน, HRV status และกราฟ VO2max ย้อนหลังอยู่บน Garmin Connect เท่านั้น จึงไม่มีในโปรแกรมนี้
+โปรแกรมอ่านได้เฉพาะข้อมูลที่เก็บในตัวนาฬิกา ส่วน Training Readiness, การนอน, HRV status และกราฟ VO2max ย้อนหลัง Garmin คำนวณบน Garmin Connect จึงไม่มีในโปรแกรมนี้
 
-## เครื่องมือ
+## ใช้จากบรรทัดคำสั่ง
+
+```bash
+fitdock --version
+fitdock --import <โฟลเดอร์ที่มีไฟล์ .fit>   # นำเข้าโดยไม่เปิดหน้าต่าง
+fitdock --selftest <โฟลเดอร์>               # ทดสอบการอ่านไฟล์ในคลังชั่วคราว
+```
+
+## เครื่องมือที่ใช้
 
 | ส่วน | ใช้ |
 |---|---|
 | โปรแกรม | [Wails v2](https://wails.io) (Go) |
-| หน้าจอ | React + Vite + TypeScript + Tailwind + shadcn |
+| หน้าจอ | React + Vite + TypeScript + Tailwind, ไอคอน lucide |
 | กราฟ | uPlot |
-| ถอดไฟล์ .fit | [`muktihari/fit`](https://github.com/muktihari/fit) |
+| อ่านไฟล์ .fit | [`muktihari/fit`](https://github.com/muktihari/fit) |
 | ฐานข้อมูล | SQLite (`modernc.org/sqlite`) |
-| อ่านนาฬิกา | Windows: Windows Portable Devices API · Ubuntu: GVFS |
-
----
+| อ่านนาฬิกา | Windows ผ่าน Windows Portable Devices, Ubuntu ผ่าน GVFS |
 
 ## พัฒนา
 
 ### ต้องมี
 
-- Go 1.26+ (ตาม `go.mod`)
-- Node.js 22+
-- Wails CLI
+- Go 1.26 ขึ้นไป (ตาม `go.mod`)
+- Node.js 22 ขึ้นไป
+- Wails CLI รุ่นเดียวกับใน `go.mod`
   ```bash
-  go install github.com/wailsapp/wails/v2/cmd/wails@latest
+  go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
   ```
-- Ubuntu: ไลบรารีสำหรับหน้าต่างโปรแกรม และ NSIS สำหรับทำตัวติดตั้ง Windows
+- บน Ubuntu ต้องมีไลบรารีของหน้าต่างโปรแกรม และ NSIS ถ้าจะทำตัวติดตั้ง Windows
   ```bash
   sudo apt install libwebkit2gtk-4.1-dev libgtk-3-dev nsis
   ```
 
-ตรวจความพร้อมด้วย `wails doctor`
+เช็กความพร้อมด้วย `wails doctor`
 
-### รันและ build
-
-ใช้ได้หลังตั้งโปรเจกต์ (ขั้นที่ 1 ใน [`docs/spec.md`](docs/spec.md#7-ลำดับงานและเกณฑ์ผ่าน))
+### รัน ทดสอบ และ build
 
 ```bash
-# รันแบบพัฒนา (Ubuntu ที่ใช้ webkit2gtk-4.1 ต้องใส่ tag นี้)
-wails dev -tags webkit2_41
-
-# build สำหรับ Ubuntu
-wails build -tags webkit2_41
-
-# build ตัวติดตั้ง Windows (.exe) จาก Ubuntu
-wails build -platform windows/amd64 -nsis
+wails dev -tags webkit2_41                   # รันแบบพัฒนา (Ubuntu ที่ใช้ webkit2gtk-4.1)
+go vet ./... && go test ./...                # ทดสอบฝั่ง Go
+cd frontend && npm run typecheck && npm run lint && npm test -- --run
+wails build -tags webkit2_41                 # build สำหรับ Ubuntu
+wails build -platform windows/amd64 -nsis    # build ตัวติดตั้ง Windows จาก Ubuntu
 ```
 
-### โครงโปรเจกต์ (ตามแผน)
+เทสที่ใช้ไฟล์จากนาฬิกาจริงอ่านจาก `testdata/local/` ซึ่งไม่ขึ้น repo เพราะมีพิกัด GPS และข้อมูลสุขภาพ ถ้าไม่มีไฟล์ เทสพวกนั้นจะข้ามไปเอง
+
+### โครงโปรเจกต์
 
 ```
 fitdock/
-├── main.go, app.go      # เริ่มโปรแกรม และฟังก์ชันที่หน้าจอเรียก
+├── main.go, cli.go      # เริ่มโปรแกรม และคำสั่ง --version / --import / --selftest
+├── app.go, views.go     # ฟังก์ชันที่หน้าจอเรียก
 ├── internal/
 │   ├── device/          # อ่านนาฬิกา (Windows / Ubuntu / โฟลเดอร์)
-│   ├── fitx/            # ถอดไฟล์ .fit
-│   ├── analysis/        # split, การหยุด, ป้ายเตือน, best effort
+│   ├── fitx/            # อ่านไฟล์ .fit
+│   ├── analysis/        # split, การหยุด, ป้ายเตือน, เวลาที่เร็วที่สุด
 │   ├── store/           # SQLite และคลังไฟล์
-│   └── config/          # ค่าเริ่มต้นของกติกาป้ายเตือน
-├── frontend/            # React + Vite
-├── build/               # ไอคอน, ตั้งค่าตัวติดตั้ง
-└── docs/spec.md         # สเปกเต็ม
+│   └── config/          # ค่าเกณฑ์ของป้ายเตือน
+├── frontend/            # หน้าจอ React
+├── watch/               # data field บนนาฬิกา (Connect IQ)
+├── build/               # ไอคอน ตัวติดตั้ง Windows และ .deb
+└── docs/                # สเปก แผน release และงานที่แบ่งไว้ให้ agent
 ```
 
 ## ข้อมูลเก็บไว้ที่ไหน
@@ -102,13 +104,14 @@ fitdock/
 | Windows | `%APPDATA%\fitdock` |
 | Ubuntu | `~/.local/share/fitdock` |
 
-เก็บไฟล์ `.fit` ต้นฉบับแยกตามหมายเลขนาฬิกา และฐานข้อมูล `fitdock.db` ลบโฟลเดอร์นี้ได้ทุกเมื่อ ข้อมูลในนาฬิกาไม่ถูกแตะต้อง
+ในโฟลเดอร์นี้มีไฟล์ `.fit` ต้นฉบับแยกตามหมายเลขนาฬิกา และฐานข้อมูล `fitdock.db` ลบทิ้งได้ทุกเมื่อ โปรแกรมไม่เขียนอะไรลงนาฬิกา
 
 ## ปัญหาที่พบบ่อย
 
-| อาการ | ลอง |
+| อาการ | ลองทำ |
 |---|---|
-| หานาฬิกาไม่เจอ | ใช้สายที่มากับนาฬิกา (บางสายชาร์จได้อย่างเดียว) และปลดล็อกนาฬิกา |
+| หานาฬิกาไม่เจอ | ใช้สายที่มากับนาฬิกา (บางสายชาร์จได้อย่างเดียว) ปลดล็อกนาฬิกา และตั้ง USB Mode เป็น MTP |
 | Windows หานาฬิกาไม่เจอ | ปิด Garmin Express ก่อน เพราะอาจจับนาฬิกาไว้ |
-| Windows เตือนตอนติดตั้ง | ไฟล์ติดตั้งยังไม่ได้เซ็นดิจิทัล กด "More info" แล้ว "Run anyway" |
+| Windows เตือนตอนติดตั้ง | ไฟล์ติดตั้งยังไม่ได้เซ็นดิจิทัล กด "More info" แล้วกด "Run anyway" |
 | อุณหภูมิสูงกว่าอากาศจริง | ค่ามาจากเซ็นเซอร์ที่ข้อมือ ไม่ใช่อุณหภูมิอากาศ |
+| `wails dev` ขึ้น `[vite] failed to connect to websocket` | อัปเดตเป็นโค้ดล่าสุด ใน `frontend/vite.config.ts` ตั้งให้ hot-reload ต่อตรงไปที่ Vite แล้ว |

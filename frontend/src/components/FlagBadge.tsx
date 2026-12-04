@@ -10,10 +10,10 @@ export interface FlagLike {
 const labels: Record<string, string> = {
   stops: 'หยุด',
   hr_over: 'HR เกินเป้า',
-  rest_no_drop: 'พักไม่ลง',
-  short_rep: 'ระยะขาด',
-  under_plan: 'ต่ำกว่าแผน',
-  over_plan: 'เกินแผน',
+  rest_no_drop: 'HR ไม่ลงตอนพัก',
+  short_rep: 'ระยะสั้นลง',
+  under_plan: 'วิ่งน้อยกว่าแผน',
+  over_plan: 'วิ่งเกินแผน',
 }
 
 /** Short Thai label for a warning flag. */
