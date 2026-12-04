@@ -39,3 +39,21 @@ func TestDataDirOverride(t *testing.T) {
 		t.Fatalf("DefaultDir = %s", d)
 	}
 }
+
+// A run without warnings must come back with an empty list, not null (the UI reads .length).
+func TestFlagsNeverNull(t *testing.T) {
+	s, err := Open(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	if _, err := s.db.Exec(`INSERT INTO devices(serial) VALUES('1');
+		INSERT INTO activities(device_serial,file_name,sha256,start_time,sport,distance_m,elapsed_s,moving_s,flags)
+		VALUES('1','a.fit','x','2026-12-01T10:00:00Z','running',1,1,1,'null')`); err != nil {
+		t.Fatal(err)
+	}
+	rows, err := s.ListActivities(Filter{})
+	if err != nil || len(rows) != 1 || rows[0].Flags == nil {
+		t.Fatalf("rows = %+v, err %v", rows, err)
+	}
+}

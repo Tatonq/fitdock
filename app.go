@@ -17,6 +17,9 @@ import (
 	"github.com/Tatonq/fitdock/internal/store"
 )
 
+// running is the sport that trends, plan and stats are computed for.
+const running = "running"
+
 // App holds the open library. Every exported method is callable from the
 // frontend through Wails bindings.
 type App struct {
@@ -219,7 +222,7 @@ func (a *App) Weekly(serial string) ([]Week, error) {
 		return nil, err
 	}
 	serial = a.serial(serial)
-	rows, err := a.store.ListActivities(store.Filter{Serial: serial})
+	rows, err := a.store.ListActivities(store.Filter{Serial: serial, Sport: running})
 	if err != nil {
 		return nil, err
 	}
@@ -235,7 +238,7 @@ func (a *App) Efficiency(serial string) ([]EffPoint, error) {
 	if err != nil {
 		return nil, err
 	}
-	rows, err := a.store.ListActivities(store.Filter{Serial: a.serial(serial)})
+	rows, err := a.store.ListActivities(store.Filter{Serial: a.serial(serial), Sport: running})
 	if err != nil {
 		return nil, err
 	}
@@ -279,7 +282,7 @@ func (a *App) WeekPlan(serial, date string) ([]PlanDay, error) {
 	}
 	serial = a.serial(serial)
 	monday := weekStart(day)
-	rows, err := a.store.ListActivities(store.Filter{Serial: serial,
+	rows, err := a.store.ListActivities(store.Filter{Serial: serial, Sport: running,
 		From: monday.Format("2006-01-02"), To: monday.AddDate(0, 0, 6).Format("2006-01-02")})
 	if err != nil {
 		return nil, err

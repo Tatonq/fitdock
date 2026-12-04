@@ -252,6 +252,9 @@ func (s *Store) copyIn(serial, name, hash string, data []byte) (string, error) {
 }
 
 func (s *Store) index(serial, file, hash string, a *fitx.Activity, res analysis.Result) error {
+	if res.Flags == nil {
+		res.Flags = []analysis.Flag{}
+	}
 	flags, err := json.Marshal(res.Flags)
 	if err != nil {
 		return err

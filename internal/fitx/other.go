@@ -40,10 +40,10 @@ type ScheduleEntry struct {
 
 // Total is one line of GARMIN/Totals/Totals.fit. Sport "" is all sports.
 type Total struct {
-	Sport     string
-	DistanceM float64
-	TimerS    float64
-	Sessions  int
+	Sport     string  `json:"sport"`
+	DistanceM float64 `json:"distanceM"`
+	TimerS    float64 `json:"timerS"`
+	Sessions  int     `json:"sessions"`
 }
 
 // Any is a decoded file of any supported kind; only the field for Kind is set.

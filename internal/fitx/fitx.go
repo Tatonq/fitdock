@@ -92,16 +92,16 @@ type Record struct {
 
 // Step is one workout step as defined on the watch.
 type Step struct {
-	Index         int
-	Name          string
-	Intensity     string
-	DurationType  string
-	DurationValue float64 // seconds for time, metres for distance, 0 otherwise
-	RepeatFrom    int     // for repeat steps: first step index of the block
-	RepeatCount   int     // for repeat steps: total times the block runs
-	TargetHR      bool
-	TargetLow     int // bpm, 0 = none
-	TargetHigh    int // bpm, 0 = none
+	Index         int     `json:"index"`
+	Name          string  `json:"name"`
+	Intensity     string  `json:"intensity"`
+	DurationType  string  `json:"durationType"`
+	DurationValue float64 `json:"durationValue"` // seconds for time, metres for distance, 0 otherwise
+	RepeatFrom    int     `json:"repeatFrom"`    // for repeat steps: first step index of the block
+	RepeatCount   int     `json:"repeatCount"`   // for repeat steps: total times the block runs
+	TargetHR      bool    `json:"targetHR"`
+	TargetLow     int     `json:"targetLow"`  // bpm, 0 = none
+	TargetHigh    int     `json:"targetHigh"` // bpm, 0 = none
 }
 
 // ErrNoSession means the file decoded but holds no activity session.

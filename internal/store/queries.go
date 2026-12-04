@@ -81,6 +81,7 @@ type Filter struct {
 	From   string `json:"from"`
 	To     string `json:"to"`
 	Query  string `json:"query"`
+	Sport  string `json:"sport"` // e.g. "running"; "" = all sports
 }
 
 const activityCols = `a.id, a.device_serial, a.file_name, a.start_time, a.sport, a.distance_m, a.elapsed_s, a.moving_s,
@@ -110,6 +111,10 @@ func (s *Store) ListActivities(f Filter) ([]ActivityRow, error) {
 		}
 		q += ` AND a.start_time<?`
 		args = append(args, t.AddDate(0, 0, 1).UTC().Format(timeFmt))
+	}
+	if f.Sport != "" {
+		q += ` AND a.sport=?`
+		args = append(args, f.Sport)
 	}
 	if f.Query != "" {
 		q += ` AND (a.workout_name LIKE ? OR a.file_name LIKE ?)`
@@ -158,8 +163,13 @@ func scanActivity(sc scanner) (ActivityRow, error) {
 	if r.Start, err = time.Parse(timeFmt, start); err != nil {
 		return r, err
 	}
-	r.Flags = []analysis.Flag{}
-	return r, json.Unmarshal([]byte(flags), &r.Flags)
+	if err := json.Unmarshal([]byte(flags), &r.Flags); err != nil {
+		return r, err
+	}
+	if r.Flags == nil {
+		r.Flags = []analysis.Flag{}
+	}
+	return r, nil
 }
 
 // Feel is how the run felt, entered by the user.
@@ -202,8 +212,8 @@ type BestEffort struct {
 func (s *Store) BestEfforts(serial string) ([]BestEffort, error) {
 	rows, err := s.db.Query(`SELECT e.distance_m, e.time_s, a.id, a.start_time FROM efforts e
 		JOIN activities a ON a.id=e.activity_id
-		WHERE a.device_serial=? AND e.time_s = (SELECT min(e2.time_s) FROM efforts e2
-			JOIN activities a2 ON a2.id=e2.activity_id WHERE a2.device_serial=a.device_serial AND e2.distance_m=e.distance_m)
+		WHERE a.device_serial=? AND a.sport='running' AND e.time_s = (SELECT min(e2.time_s) FROM efforts e2
+			JOIN activities a2 ON a2.id=e2.activity_id WHERE a2.device_serial=a.device_serial AND a2.sport='running' AND e2.distance_m=e.distance_m)
 		GROUP BY e.distance_m ORDER BY e.distance_m`, serial)
 	if err != nil {
 		return nil, err

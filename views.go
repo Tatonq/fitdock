@@ -71,6 +71,21 @@ func buildDetail(row store.ActivityRow, path string, a *fitx.Activity, res analy
 	if d.Steps == nil {
 		d.Steps = []fitx.Step{}
 	}
+	if d.Laps == nil {
+		d.Laps = []LapView{}
+	}
+	if d.Occurrences == nil {
+		d.Occurrences = []analysis.Occurrence{}
+	}
+	if d.Splits == nil {
+		d.Splits = []analysis.Split{}
+	}
+	if d.Efforts == nil {
+		d.Efforts = []analysis.Effort{}
+	}
+	if d.Flags == nil {
+		d.Flags = []analysis.Flag{}
+	}
 	return d
 }
 
@@ -255,6 +270,9 @@ func buildPlanWeek(monday time.Time, sched []fitx.ScheduleEntry, names map[uint3
 			} else {
 				p.Status = "upcoming"
 			}
+		}
+		if p.Name == "" && p.Status == "done" {
+			p.Name = "วิ่งตามแผน (ไม่มีชื่อ workout ในนาฬิกา)"
 		}
 		if p.Name == "" {
 			p.Name = "workout (ไม่มีไฟล์ในนาฬิกา)"
