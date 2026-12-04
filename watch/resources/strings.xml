@@ -1,0 +1,9 @@
+<strings>
+    <string id="AppName">fitdock HR</string>
+    <string id="EasyCeiling">Easy run HR ceiling (bpm)</string>
+    <string id="EasyFloor">Easy run HR floor (bpm)</string>
+    <string id="RestMinDrop">HR must drop in recovery (bpm)</string>
+    <string id="RestWindowS">Seconds before judging recovery</string>
+    <string id="HoldS">Seconds outside target before warning</string>
+    <string id="Vibrate">Vibrate on HIGH / REC SLOW</string>
+</strings>

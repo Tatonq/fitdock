@@ -1,0 +1,20 @@
+<settings>
+    <setting propertyKey="@Properties.easyCeiling" title="@Strings.EasyCeiling">
+        <settingConfig type="numeric" min="80" max="220"/>
+    </setting>
+    <setting propertyKey="@Properties.easyFloor" title="@Strings.EasyFloor">
+        <settingConfig type="numeric" min="60" max="200"/>
+    </setting>
+    <setting propertyKey="@Properties.restMinDrop" title="@Strings.RestMinDrop">
+        <settingConfig type="numeric" min="1" max="60"/>
+    </setting>
+    <setting propertyKey="@Properties.restWindowS" title="@Strings.RestWindowS">
+        <settingConfig type="numeric" min="10" max="300"/>
+    </setting>
+    <setting propertyKey="@Properties.holdS" title="@Strings.HoldS">
+        <settingConfig type="numeric" min="0" max="120"/>
+    </setting>
+    <setting propertyKey="@Properties.vibrate" title="@Strings.Vibrate">
+        <settingConfig type="boolean"/>
+    </setting>
+</settings>

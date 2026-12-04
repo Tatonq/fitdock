@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- fitdock data field. Not compiled yet: the Connect IQ SDK is not installed on
+     the build machine (see docs/watch-datafield.md section 9). Check minApiLevel
+     and the product id against the SDK before the first build. -->
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application id="c8be11da4c3540ec99208b677a838695" type="datafield" name="@Strings.AppName" entry="FitdockApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0">
+        <iq:products>
+            <iq:product id="fr265"/>
+        </iq:products>
+        <iq:permissions/>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

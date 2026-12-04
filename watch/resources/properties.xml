@@ -1,0 +1,9 @@
+<!-- Defaults match docs/watch-datafield.md section 4 and the desktop internal/config. -->
+<properties>
+    <property id="easyCeiling" type="number">158</property>
+    <property id="easyFloor" type="number">120</property>
+    <property id="restMinDrop" type="number">15</property>
+    <property id="restWindowS" type="number">60</property>
+    <property id="holdS" type="number">15</property>
+    <property id="vibrate" type="boolean">true</property>
+</properties>
