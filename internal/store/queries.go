@@ -292,11 +292,12 @@ type Settings struct {
 	EffHigh      int    `json:"effHigh"`
 	Units        string `json:"units"` // "km" or "mi"
 	MapEnabled   bool   `json:"mapEnabled"`
+	Theme        string `json:"theme"` // "system", "light" or "dark"
 }
 
 // DefaultSettings are used until the user saves their own.
 func DefaultSettings() Settings {
-	return Settings{HRZones: []int{120, 140, 158, 172}, EffLow: 140, EffHigh: 145, Units: "km"}
+	return Settings{HRZones: []int{120, 140, 158, 172}, EffLow: 140, EffHigh: 145, Units: "km", Theme: "system"}
 }
 
 // GetSettings returns saved settings, or defaults.
@@ -320,6 +321,9 @@ func (s *Store) SaveSettings(st Settings) error {
 	}
 	if st.Units != "km" && st.Units != "mi" {
 		return errors.New("units must be km or mi")
+	}
+	if st.Theme != "system" && st.Theme != "light" && st.Theme != "dark" {
+		return errors.New("theme must be system, light or dark")
 	}
 	b, err := json.Marshal(st)
 	if err != nil {

@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react'
+import { Monitor, Moon, Sun } from 'lucide-react'
 import { DeleteDevice, ExportDevice, GetSettings, LibraryDir, SaveSettings } from '../../wailsjs/go/main/App'
 import { store } from '../../wailsjs/go/models'
-import { Badge, Button, Card, ErrorBox } from '../components/ui'
+import { Badge, Button, Card, ErrorBox, cx } from '../components/ui'
+import { getThemePref, setThemePref, type ThemePref } from '../lib/theme'
+
+const themes: Array<{ id: ThemePref; label: string; icon: typeof Sun }> = [
+  { id: 'system', label: 'ตามระบบ', icon: Monitor },
+  { id: 'light', label: 'สว่าง', icon: Sun },
+  { id: 'dark', label: 'มืด', icon: Moon },
+]
 
 export function SettingsPage({ devices, onChanged }: { devices: store.Device[]; onChanged: () => void }) {
   const [s, setS] = useState<store.Settings | null>(null)
@@ -9,6 +17,8 @@ export function SettingsPage({ devices, onChanged }: { devices: store.Device[]; 
   const [error, setError] = useState<unknown>()
   const [msg, setMsg] = useState('')
   const [confirm, setConfirm] = useState<{ serial: string; step: 1 | 2 } | null>(null)
+  const [theme, setTheme] = useState<ThemePref>(getThemePref)
+  const [themeError, setThemeError] = useState<unknown>()
 
   useEffect(() => {
     GetSettings().then(setS).catch(setError)
@@ -51,6 +61,20 @@ export function SettingsPage({ devices, onChanged }: { devices: store.Device[]; 
       setError(e)
     }
   }
+  // The theme applies at once and is saved on its own, without the unsaved
+  // edits in the "ทั่วไป" card.
+  const chooseTheme = async (t: ThemePref) => {
+    setTheme(t)
+    setThemePref(t)
+    setS(new store.Settings({ ...s, theme: t }))
+    setThemeError(undefined)
+    try {
+      const saved = await GetSettings()
+      await SaveSettings(new store.Settings({ ...saved, theme: t }))
+    } catch (e) {
+      setThemeError(e)
+    }
+  }
   const zone = (i: number, v: number) => set({ hrZones: s.hrZones.map((z, k) => (k === i ? v : z)) })
 
   return (
@@ -90,9 +114,31 @@ export function SettingsPage({ devices, onChanged }: { devices: store.Device[]; 
         </div>
         <div className="mt-4 flex items-center gap-3">
           <Button onClick={save}>บันทึก</Button>
-          {msg && <span className="text-sm text-emerald-700">{msg}</span>}
+          {msg && <span className="text-sm text-emerald-700 dark:text-emerald-400">{msg}</span>}
         </div>
         <ErrorBox error={error} />
+      </Card>
+
+      <Card title="หน้าตา">
+        <div role="radiogroup" aria-label="ธีม" className="inline-flex rounded-md border border-stone-300 p-0.5">
+          {themes.map((t) => (
+            <button
+              key={t.id}
+              role="radio"
+              aria-checked={theme === t.id}
+              onClick={() => chooseTheme(t.id)}
+              className={cx(
+                'inline-flex min-h-11 items-center gap-2 rounded px-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900',
+                theme === t.id ? 'bg-stone-900 font-medium text-white' : 'text-stone-600 hover:bg-stone-100',
+              )}
+            >
+              <t.icon size={16} />
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-2 text-xs text-stone-500">เปลี่ยนทันทีและบันทึกให้เอง · "ตามระบบ" จะสลับตามการตั้งค่าของเครื่อง</div>
+        <ErrorBox error={themeError} />
       </Card>
 
       <Card title="ข้อมูลในเครื่อง">

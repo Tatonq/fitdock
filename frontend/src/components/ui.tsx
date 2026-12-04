@@ -12,7 +12,7 @@ export function Button({ variant = 'primary', className, ...props }: ButtonHTMLA
     primary: 'bg-stone-900 text-white hover:bg-stone-700',
     outline: 'border border-stone-300 bg-white hover:bg-stone-100',
     ghost: 'hover:bg-stone-100',
-    danger: 'bg-red-600 text-white hover:bg-red-700',
+    danger: 'bg-red-600 text-red-50 hover:bg-red-700',
   }
   return (
     <button
@@ -41,10 +41,10 @@ export type Tone = 'neutral' | 'warn' | 'info' | 'good' | 'bad'
 export function Badge({ tone = 'neutral', children, title }: { tone?: Tone; children: ReactNode; title?: string }) {
   const tones: Record<Tone, string> = {
     neutral: 'bg-stone-100 text-stone-700',
-    warn: 'bg-amber-100 text-amber-800',
-    info: 'bg-sky-100 text-sky-800',
-    good: 'bg-emerald-100 text-emerald-800',
-    bad: 'bg-red-100 text-red-800',
+    warn: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200',
+    info: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200',
+    good: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200',
+    bad: 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200',
   }
   return <span title={title} className={cx('inline-flex items-center rounded px-1.5 py-0.5 text-xs font-medium whitespace-nowrap', tones[tone])}>{children}</span>
 }
@@ -83,7 +83,7 @@ export function Empty({ children }: { children: ReactNode }) {
 
 export function ErrorBox({ error }: { error: unknown }) {
   if (!error) return null
-  return <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">{String(error)}</div>
+  return <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200">{String(error)}</div>
 }
 
 export function Th({ children, right }: { children?: ReactNode; right?: boolean }) {

@@ -174,9 +174,9 @@ function Charts({ id }: { id: number }) {
         cursor: { sync: { key: `run-${id}` } },
       }) as Omit<uPlot.Options, 'width' | 'height'>
     return [
-      { title: 'pace (ต่อ กม.)', opts: mk('pace', '#0f766e', true, (v) => pace(v)), data: [x, runPace(s.pace)] as uPlot.AlignedData },
-      { title: 'HR', opts: mk('HR', '#dc2626'), data: [x, nil(s.hr)] as uPlot.AlignedData },
-      { title: 'cadence (spm)', opts: mk('spm', '#6d28d9'), data: [x, nil(s.cad)] as uPlot.AlignedData },
+      { title: 'pace (ต่อ กม.)', opts: mk('pace', '--chart-pace', true, (v) => pace(v)), data: [x, runPace(s.pace)] as uPlot.AlignedData },
+      { title: 'HR', opts: mk('HR', '--chart-hr'), data: [x, nil(s.hr)] as uPlot.AlignedData },
+      { title: 'cadence (spm)', opts: mk('spm', '--chart-cad'), data: [x, nil(s.cad)] as uPlot.AlignedData },
     ]
   }, [s, id])
   return (

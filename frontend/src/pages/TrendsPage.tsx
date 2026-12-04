@@ -26,8 +26,8 @@ export function TrendsPage({ serial, units, reloadKey }: { serial: string; units
       axes: [{}, { values: (_u, vals) => vals.map((v) => pace(v)), label: 'pace' }],
       series: [
         {},
-        { label: 'เช้า', stroke: '#0f766e', points: { show: true, size: 6 }, width: 0 },
-        { label: 'เย็น', stroke: '#c2410c', points: { show: true, size: 6 }, width: 0 },
+        { label: 'เช้า', stroke: '--chart-am', points: { show: true, size: 6 }, width: 0 },
+        { label: 'เย็น', stroke: '--chart-pm', points: { show: true, size: 6 }, width: 0 },
       ],
     }
     return { opts, data: [x, morning, evening] as uPlot.AlignedData }

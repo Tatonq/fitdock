@@ -57,3 +57,26 @@ func TestFlagsNeverNull(t *testing.T) {
 		t.Fatalf("rows = %+v, err %v", rows, err)
 	}
 }
+
+func TestThemeSetting(t *testing.T) {
+	s, err := Open(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	st, err := s.GetSettings()
+	if err != nil || st.Theme != "system" {
+		t.Fatalf("default theme = %q, %v; want system", st.Theme, err)
+	}
+	st.Theme = "dark"
+	if err := s.SaveSettings(st); err != nil {
+		t.Fatal(err)
+	}
+	if got, _ := s.GetSettings(); got.Theme != "dark" {
+		t.Fatalf("theme after save = %q; want dark", got.Theme)
+	}
+	st.Theme = "blue"
+	if err := s.SaveSettings(st); err == nil {
+		t.Fatal("saved an unknown theme")
+	}
+}

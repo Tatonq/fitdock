@@ -1,12 +1,58 @@
 @import "tailwindcss";
 
+/* dark: variants follow the .dark class that lib/theme.ts puts on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --app-bg: #fafaf9;
+  --app-fg: #1c1917;
+  /* uPlot draws on canvas, so chart colours are read from here by Chart.tsx. */
+  --chart-axis: #44403c;
+  --chart-grid: rgba(0, 0, 0, 0.07);
+  --chart-pace: #0f766e;
+  --chart-hr: #dc2626;
+  --chart-cad: #6d28d9;
+  --chart-am: #0f766e;
+  --chart-pm: #c2410c;
+}
+
+/* Dark theme: flip the neutral stone scale and white, so the classes already in
+   the app (bg-white, text-stone-500, border-stone-200, ...) work in both themes.
+   Coloured badges and messages add their own dark: classes. */
+.dark {
+  --app-bg: #0c0a09;
+  --app-fg: #e7e5e4;
+  --color-white: #1c1917;
+  --color-stone-50: #231f1d;
+  --color-stone-100: #292524;
+  --color-stone-200: #3a3532;
+  --color-stone-300: #57534e;
+  --color-stone-400: #8f8984;
+  --color-stone-500: #a8a29e;
+  --color-stone-600: #c4beb9;
+  --color-stone-700: #d6d3d1;
+  --color-stone-800: #e7e5e4;
+  --color-stone-900: #f5f5f4;
+  --chart-axis: #d6d3d1;
+  --chart-grid: rgba(255, 255, 255, 0.1);
+  --chart-pace: #2dd4bf;
+  --chart-hr: #f87171;
+  --chart-cad: #a78bfa;
+  --chart-am: #2dd4bf;
+  --chart-pm: #fb923c;
+}
+
+.dark .u-select {
+  background: rgba(255, 255, 255, 0.1);
+}
+
 html, body, #root {
   height: 100%;
 }
 
 body {
   margin: 0;
-  background: #fafaf9;
-  color: #1c1917;
+  background: var(--app-bg);
+  color: var(--app-fg);
   font-family: "Sarabun", "Noto Sans Thai", "Segoe UI", system-ui, sans-serif;
 }

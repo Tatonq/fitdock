@@ -12,7 +12,7 @@ function ResultBox({ r }: { r: device.Result }) {
         รันใหม่ <b>{r.new}</b> · มีอยู่แล้ว <b>{r.duplicate}</b> · ไฟล์ workout/ตาราง/ยอดรวม <b>{r.other}</b> · เสีย <b>{r.failed}</b>
       </div>
       {r.errors?.length > 0 && (
-        <ul className="mt-2 list-disc pl-5 text-xs text-red-700">
+        <ul className="mt-2 list-disc pl-5 text-xs text-red-700 dark:text-red-400">
           {r.errors.map((e, i) => <li key={i}>{e}</li>)}
         </ul>
       )}

@@ -656,6 +656,7 @@ export namespace store {
 	    effHigh: number;
 	    units: string;
 	    mapEnabled: boolean;
+	    theme: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new Settings(source);
@@ -669,6 +670,7 @@ export namespace store {
 	        this.effHigh = source["effHigh"];
 	        this.units = source["units"];
 	        this.mapEnabled = source["mapEnabled"];
+	        this.theme = source["theme"];
 	    }
 	}
 

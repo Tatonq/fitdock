@@ -4,6 +4,7 @@ import { Devices, GetSettings, ImportFiles, Version } from '../wailsjs/go/main/A
 import { OnFileDrop, OnFileDropOff } from '../wailsjs/runtime/runtime'
 import type { device, store } from '../wailsjs/go/models'
 import { cx } from './components/ui'
+import { setThemePref } from './lib/theme'
 import { ImportPage } from './pages/ImportPage'
 import { RunsPage } from './pages/RunsPage'
 import { RunDetail, type Tab } from './pages/RunDetail'
@@ -47,6 +48,7 @@ export default function App() {
     const [ds, st] = await Promise.all([Devices(), GetSettings()])
     setDevices(ds)
     setSettings(st)
+    setThemePref(st.theme)
     setSerial((cur) => (cur && ds.some((d) => d.serial === cur) ? cur : st.deviceSerial || ds[0]?.serial || ''))
     setLibTick((t) => t + 1)
   }, [])
