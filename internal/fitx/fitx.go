@@ -49,10 +49,15 @@ type Activity struct {
 	TEAerobic   float64 // 0 = no data
 	TEAnaerobic float64
 	AvgTempC    *int // wrist sensor, nil = no data
-	WorkoutName string
-	Laps        []Lap
-	Records     []Record
-	Steps       []Step
+	// Running dynamics, 0 = no data.
+	StepLengthMM float64
+	StanceTimeMS float64
+	VertOscMM    float64
+	VertRatio    float64
+	WorkoutName  string
+	Laps         []Lap
+	Records      []Record
+	Steps        []Step
 }
 
 // Lap is one lap as recorded by the watch.
@@ -152,6 +157,10 @@ func convert(act *filedef.Activity) *Activity {
 		TEAerobic:   te(s.TotalTrainingEffect),
 		TEAnaerobic: te(s.TotalAnaerobicTrainingEffect),
 	}
+	a.StepLengthMM = scaledU16(s.AvgStepLength, 10)
+	a.StanceTimeMS = scaledU16(s.AvgStanceTime, 10)
+	a.VertOscMM = scaledU16(s.AvgVerticalOscillation, 10)
+	a.VertRatio = scaledU16(s.AvgVerticalRatio, 100)
 	if s.AvgTemperature != 0x7F {
 		t := int(s.AvgTemperature)
 		a.AvgTempC = &t
@@ -250,6 +259,13 @@ func intensity(in typedef.Intensity) string {
 
 func scaledU32(v uint32, scale float64) float64 {
 	if v == 0xFFFFFFFF {
+		return 0
+	}
+	return float64(v) / scale
+}
+
+func scaledU16(v uint16, scale float64) float64 {
+	if v == 0xFFFF {
 		return 0
 	}
 	return float64(v) / scale

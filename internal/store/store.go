@@ -158,26 +158,71 @@ const (
 	Failed
 )
 
-// ImportFile copies one .fit file into the library and indexes it. Files whose
-// content is already in the library are skipped (sha256).
-func (s *Store) ImportFile(path string) (ImportStatus, error) {
+// UnknownDevice is used for workout/schedule/totals files when the watch that
+// owns them is not known.
+const UnknownDevice = "unknown"
+
+// ImportFile copies one .fit file into the library. Activities are indexed and
+// de-duplicated by sha256. Workout, Schedule and Totals files are stored under
+// deviceSerial (they carry no device serial of their own); the latest copy wins.
+// It returns the file kind (fitx.Kind*) with the status.
+func (s *Store) ImportFile(path, deviceSerial string) (ImportStatus, string, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return Failed, err
+		return Failed, "", err
 	}
 	sum := sha256.Sum256(data)
 	hash := hex.EncodeToString(sum[:])
 	var exists int
 	if err := s.db.QueryRow(`SELECT count(*) FROM activities WHERE sha256=?`, hash).Scan(&exists); err != nil {
-		return Failed, err
+		return Failed, "", err
 	}
 	if exists > 0 {
+		return Duplicate, fitx.KindActivity, nil
+	}
+	file, err := fitx.DecodeAny(bytes.NewReader(data))
+	if err != nil {
+		return Failed, "", err
+	}
+	if file.Kind != fitx.KindActivity {
+		st, err := s.storeSideFile(file.Kind, deviceSerial, filepath.Base(path), data)
+		return st, file.Kind, err
+	}
+	st, err := s.importActivity(path, hash, data, file.Activity)
+	return st, fitx.KindActivity, err
+}
+
+// storeSideFile keeps workout, schedule and totals files next to the activities.
+func (s *Store) storeSideFile(kind, serial, name string, data []byte) (ImportStatus, error) {
+	if serial == "" {
+		serial = UnknownDevice
+	}
+	var dst string
+	switch kind {
+	case fitx.KindWorkout:
+		dst = filepath.Join(s.Dir, "devices", serial, "Workouts", name)
+	case fitx.KindSchedule:
+		dst = filepath.Join(s.Dir, "devices", serial, "Schedule", "Schedule.fit")
+	case fitx.KindTotals:
+		dst = filepath.Join(s.Dir, "devices", serial, "Totals", "Totals.fit")
+	default:
+		return Failed, fmt.Errorf("%s: not an activity, workout, schedule or totals file", name)
+	}
+	if old, err := os.ReadFile(dst); err == nil && bytes.Equal(old, data) {
 		return Duplicate, nil
 	}
-	act, err := fitx.DecodeReader(bytes.NewReader(data))
-	if err != nil {
+	if err := os.MkdirAll(filepath.Dir(dst), 0o700); err != nil {
 		return Failed, err
 	}
+	if serial != UnknownDevice {
+		if err := s.UpsertDevice(serial, ""); err != nil {
+			return Failed, err
+		}
+	}
+	return Imported, os.WriteFile(dst, data, 0o600)
+}
+
+func (s *Store) importActivity(path, hash string, data []byte, act *fitx.Activity) (ImportStatus, error) {
 	res := analysis.Analyze(act, s.rules)
 	serial := strconv.FormatUint(uint64(act.Serial), 10)
 
@@ -216,8 +261,8 @@ func (s *Store) index(serial, file, hash string, a *fitx.Activity, res analysis.
 		return err
 	}
 	defer tx.Rollback()
-	if _, err := tx.Exec(`INSERT INTO devices(serial, model) VALUES(?, ?)
-		ON CONFLICT(serial) DO UPDATE SET last_import=datetime('now')`, serial, strconv.Itoa(int(a.Product))); err != nil {
+	if _, err := tx.Exec(`INSERT INTO devices(serial) VALUES(?)
+		ON CONFLICT(serial) DO UPDATE SET last_import=datetime('now')`, serial); err != nil {
 		return err
 	}
 	r, err := tx.Exec(`INSERT INTO activities(device_serial,file_name,sha256,start_time,sport,distance_m,elapsed_s,moving_s,
