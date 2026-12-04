@@ -4,6 +4,8 @@
 
 branch: `feature/03-device-linux` · ต้องมี BRIEF-01 แล้ว
 
+**สถานะ (4 ธ.ค. 2026):** เสร็จแล้ว อยู่ใน `develop` (ผู้ดูแลเขียนเอง ทดสอบกับ Forerunner 265 บน Ubuntu แล้ว)
+
 ## อ่านก่อน
 - `AGENTS.md`
 - `docs/spec.md` ข้อ 3, 4.1, 6 (อ่านนาฬิกา Ubuntu)

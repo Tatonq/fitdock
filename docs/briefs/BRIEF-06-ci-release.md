@@ -4,6 +4,8 @@
 
 branch: `feature/06-ci-release` · ต้องมี BRIEF-02 แล้ว (มีหน้าจอให้ build)
 
+**สถานะ (4 ธ.ค. 2026):** `ci.yml` ผ่านบน `develop` ครบ 3 ระบบ · `release.yml` เขียนแล้วแต่ยังไม่เคยรัน (ทดสอบด้วย tag alpha ตาม `docs/release.md` ข้อ 3)
+
 ## อ่านก่อน
 - `AGENTS.md`
 - `docs/release.md` ทั้งไฟล์ (ร่าง workflow อยู่ข้อ 5)

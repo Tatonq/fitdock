@@ -4,6 +4,8 @@
 
 branch: `feature/04-device-windows` · ต้องมี BRIEF-01 แล้ว
 
+**สถานะ (4 ธ.ค. 2026):** เขียนแล้ว อยู่ใน `develop` · `GOOS=windows go vet` และ CI build บน windows-latest ผ่าน · **ยังไม่เคยรันกับนาฬิกาจริง** ลำดับ vtable ของ COM ยังไม่ได้ยืนยัน ต้องทำส่วน "ผู้ดูแลต้องทดสอบ" ด้านล่าง
+
 ## อ่านก่อน
 - `AGENTS.md`
 - `docs/spec.md` ข้อ 6 (อ่านนาฬิกา Windows) และ ข้อ 8 (ความเสี่ยง)

@@ -4,6 +4,8 @@
 
 branch: `feature/02-ui-runs` · ต้องมี BRIEF-01 merge เข้า `develop` แล้ว
 
+**สถานะ (4 ธ.ค. 2026):** เสร็จแล้ว อยู่ใน `develop` (ผู้ดูแลเขียนเอง)
+
 ## อ่านก่อน
 - `AGENTS.md`
 - `docs/spec.md` ข้อ 4.1, 4.2, 5

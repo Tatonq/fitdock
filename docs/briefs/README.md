@@ -12,15 +12,17 @@
 07 data field บนนาฬิกา (อิสระ เริ่มได้ทุกเมื่อหลังติดตั้ง Connect IQ SDK)
 ```
 
-| BRIEF | งาน | ต้องมีก่อน | ทดสอบจริงโดยผู้ดูแล |
-|---|---|---|---|
-| [01](BRIEF-01-core.md) | ตั้งโครง Go: ถอด .fit, วิเคราะห์, ฐานข้อมูล, นำเข้าจากโฟลเดอร์ | ผู้ดูแลตั้งโปรเจกต์ Wails + ไฟล์ตัวอย่าง | `go test` บนเครื่อง |
-| [02](BRIEF-02-ui-runs.md) | หน้าจอนำเข้า + รายการรัน + รายละเอียดรัน | 01 | `wails dev` ดูหน้าจอ |
-| [03](BRIEF-03-device-linux.md) | ดึงรันจากนาฬิกาบน Ubuntu | 01 | เสียบ Forerunner 265 |
-| [04](BRIEF-04-device-windows.md) | ดึงรันจากนาฬิกาบน Windows | 01 | เครื่อง Windows + นาฬิกา |
-| [05](BRIEF-05-ui-rest.md) | เมนูแนวโน้ม, แผนซ้อม, สถิติ, บันทึก, ตั้งค่า | 02 | `wails dev` |
-| [06](BRIEF-06-ci-release.md) | GitHub Actions, .deb, ตัวติดตั้ง Windows | 02 | push branch ดูผล CI |
-| [07](BRIEF-07-watch-datafield.md) | data field บนนาฬิกา | Connect IQ SDK | simulator + นาฬิกาจริง |
+| BRIEF | งาน | ต้องมีก่อน | ทดสอบจริงโดยผู้ดูแล | สถานะ 4 ธ.ค. 2026 |
+|---|---|---|---|---|
+| [01](BRIEF-01-core.md) | ตั้งโครง Go: ถอด .fit, วิเคราะห์, ฐานข้อมูล, นำเข้าจากโฟลเดอร์ | ผู้ดูแลตั้งโปรเจกต์ Wails + ไฟล์ตัวอย่าง | `go test` บนเครื่อง | เสร็จ อยู่ใน `develop` |
+| [02](BRIEF-02-ui-runs.md) | หน้าจอนำเข้า + รายการรัน + รายละเอียดรัน | 01 | `wails dev` ดูหน้าจอ | เสร็จ อยู่ใน `develop` |
+| [03](BRIEF-03-device-linux.md) | ดึงรันจากนาฬิกาบน Ubuntu | 01 | เสียบ Forerunner 265 | เสร็จ อยู่ใน `develop` |
+| [04](BRIEF-04-device-windows.md) | ดึงรันจากนาฬิกาบน Windows | 01 | เครื่อง Windows + นาฬิกา | เขียนแล้ว อยู่ใน `develop` **ยังไม่เคยทดสอบกับนาฬิกาจริง** |
+| [05](BRIEF-05-ui-rest.md) | เมนูแนวโน้ม, แผนซ้อม, สถิติ, บันทึก, ตั้งค่า | 02 | `wails dev` | เสร็จ อยู่ใน `develop` |
+| [06](BRIEF-06-ci-release.md) | GitHub Actions, .deb, ตัวติดตั้ง Windows | 02 | push branch ดูผล CI | CI ผ่าน · `release.yml` ยังไม่เคยรัน |
+| [07](BRIEF-07-watch-datafield.md) | data field บนนาฬิกา | Connect IQ SDK | simulator + นาฬิกาจริง | เขียนแล้ว อยู่ใน `develop` **ยังไม่เคย compile** (ยังไม่มี SDK) |
+
+งาน 01–06 ผู้ดูแลเขียนเองโดยไม่ได้ส่งให้ codex ไฟล์ BRIEF จึงยังมีส่วน "ผู้ดูแลเตรียมไว้ก่อน" ที่ไม่ต้องทำแล้ว แต่ส่วน "ผู้ดูแลต้องทดสอบ" ของ 04 และ 07 ยังต้องทำ
 
 ## วิธีสั่ง codex
 

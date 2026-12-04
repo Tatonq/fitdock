@@ -4,6 +4,8 @@
 
 branch: `feature/07-watch-datafield` · อิสระจาก BRIEF อื่น
 
+**สถานะ (4 ธ.ค. 2026):** เขียนแล้ว อยู่ใน `develop` · **ยังไม่เคย compile** เพราะยังไม่ได้ติดตั้ง Connect IQ SDK ต้องตรวจชื่อ API, รัน `watch/test/HrLogicTest.mc` และ simulator playback
+
 ## อ่านก่อน
 - `AGENTS.md`
 - `docs/watch-datafield.md` ทั้งไฟล์

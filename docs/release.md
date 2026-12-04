@@ -1,6 +1,6 @@
 # fitdock: แผน versioning, build หลายระบบ และการทดสอบ
 
-สถานะ: แผน 4 ธ.ค. 2026 · ไฟล์ workflow ด้านล่างเป็นร่าง ให้สร้างจริงตอนตั้งโปรเจกต์ (ขั้นที่ 1 ใน [`spec.md`](spec.md)) เพราะตอนนี้ยังไม่มีโค้ดให้ build
+สถานะ (4 ธ.ค. 2026): `.github/workflows/ci.yml` และ `release.yml` สร้างแล้ว ไฟล์จริงอาจต่างจากร่างในข้อ 5 ให้ถือไฟล์ใน `.github/workflows/` เป็นหลัก · `ci.yml` ผ่านบน `develop` ครบทั้ง test, Windows, Ubuntu 22.04 และ 24.04 · `release.yml` ยังไม่เคยรัน · ยังไม่ได้ตั้ง branch protection และ default branch ตอนนี้ยังเป็น `develop`
 
 ---
 
