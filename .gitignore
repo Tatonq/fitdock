@@ -1,0 +1,60 @@
+# ── ข้อมูลส่วนตัวจากนาฬิกา (ห้ามหลุดขึ้น repo) ──────────────────
+# ไฟล์ FIT มีพิกัด GPS, HR และข้อมูลสุขภาพ
+*.fit
+*.FIT
+*.fit.gz
+# โฟลเดอร์ที่คัดลอกมาจากนาฬิกาทั้งก้อน
+GARMIN/
+Activity/
+fit-backup/
+# ไฟล์เส้นทาง / ส่งออกข้อมูล
+*.gpx
+*.tcx
+*.kml
+*.kmz
+*.csv
+exports/
+
+# ── ฐานข้อมูลของโปรแกรม ─────────────────────────────────────
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ── ความลับ / ใบรับรอง code signing ──────────────────────────
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# ── ผลการ build ─────────────────────────────────────────────
+build/bin/
+dist/
+*.exe
+*.msi
+*.deb
+*.AppImage
+*.zip
+SHA256SUMS.txt
+
+# ── Frontend ───────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/package.json.md5
+
+# ── Go ─────────────────────────────────────────────────────
+*.test
+*.out
+coverage.*
+
+# ── ระบบ / editor ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
