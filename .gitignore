@@ -30,6 +30,12 @@ exports/
 *.key
 *.pfx
 *.p12
+*.der
+developer_key*
+# ผลการ build ของ Connect IQ
+watch/bin/
+*.prg
+*.iq
 
 # ── ผลการ build ─────────────────────────────────────────────
 build/bin/
