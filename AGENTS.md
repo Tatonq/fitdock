@@ -65,6 +65,12 @@ wails build -tags webkit2_41                   # Ubuntu 24.04+
 
 ## ข้อจำกัดเมื่อรันใน codex sandbox
 - ไม่มี network: `go mod download`, `npm install`, ดาวน์โหลด SDK ทำไม่ได้ ผู้ดูแลเตรียม dependency ไว้ก่อนตามที่ BRIEF ระบุ ถ้าขาด ให้หยุดแล้วรายงานว่าขาดอะไร
+- **Go 1.26 แบบ offline:** `go.mod` ต้องใช้ Go 1.26 แต่ Go หลักของเครื่องผู้ดูแลเป็น 1.25 ถ้าปล่อยให้ Go สลับเวอร์ชันเอง จะติด `read-only file system` ให้ตั้งค่านี้ก่อนรันคำสั่ง Go ทุกครั้ง (ทดสอบแล้วบนเครื่องผู้ดูแล 4 ธ.ค. 2026):
+  ```bash
+  M=/home/ton/.gvm/pkgsets/go1.25.12/global/pkg/mod
+  T=$M/golang.org/toolchain@v0.0.1-go1.26.0.linux-amd64
+  export GOROOT=$T PATH=$T/bin:$PATH GOTOOLCHAIN=local GOPROXY=off GOMODCACHE=$M GOCACHE=/tmp/fitdock-go-build
+  ```
 - เปิด TCP listener ไม่ได้: เทสที่ใช้ `httptest.NewServer` จะแดงใน sandbox ไม่ต้องแก้ ให้บอกในรายงาน ผู้ดูแลรันเทสตัวจริงบนเครื่อง
 - เปิดหน้าต่าง GUI, simulator ของ Connect IQ และเสียบนาฬิกาไม่ได้ งานที่ต้องใช้สิ่งเหล่านี้ให้ระบุเป็น "ผู้ดูแลต้องทดสอบ" พร้อมขั้นตอน
 

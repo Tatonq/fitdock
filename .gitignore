@@ -64,3 +64,6 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# binary จาก go build ที่ root
+/fitdock
