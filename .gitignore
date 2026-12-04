@@ -67,3 +67,6 @@ desktop.ini
 
 # binary จาก go build ที่ root
 /fitdock
+
+# ไฟล์ตัวอย่างจากนาฬิกาจริงทั้งโฟลเดอร์ (มีหมายเลขเครื่อง, GPS, ข้อมูลสุขภาพ)
+testdata/local/

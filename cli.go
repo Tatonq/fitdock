@@ -73,7 +73,7 @@ func selftest(dir string, out io.Writer) int {
 		fmt.Fprintln(out, "FAIL: no activity imported")
 		ok = false
 	}
-	if second.New != 0 || second.Duplicate != first.New {
+	if second.New != 0 || second.Other != 0 {
 		fmt.Fprintln(out, "FAIL: second import was not idempotent")
 		ok = false
 	}
