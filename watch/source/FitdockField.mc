@@ -1,8 +1,8 @@
 // Reads the watch and draws the field. All decisions live in HrLogic.
-// [จำมา] The workout-step API names below (Activity.getCurrentWorkoutStep,
-// WorkoutStepInfo.intensity, WorkoutStep.targetType/targetValueLow/High, the
-// WORKOUT_* constants) were written from memory: check them in the SDK docs
-// before the first build (BRIEF-07 step 1). Every use is guarded with `has`.
+// The workout-step API names below (Activity.getCurrentWorkoutStep,
+// WorkoutStepInfo.intensity/step, WorkoutIntervalStep, WorkoutStep.targetType/
+// targetValueLow/High, the WORKOUT_* constants) are checked against the SDK 9.3
+// docs (API Level 3.2.0, Forerunner 265 listed). Every use is guarded with `has`.
 import Toybox.Activity;
 import Toybox.Application;
 import Toybox.Attention;
@@ -45,6 +45,11 @@ class FitdockField extends WatchUi.DataField {
             if (stepInfo != null) {
                 kind = stepKind(stepInfo);
                 var step = stepInfo.step;
+                // Steps inside a repeat block come as a WorkoutIntervalStep that
+                // holds the active and rest steps; pick the one we are in.
+                if (step instanceof Activity.WorkoutIntervalStep) {
+                    step = kind == StepKind.RECOVERY ? step.restStep : step.activeStep;
+                }
                 if (step != null && (step has :targetType) && step.targetType == Activity.WORKOUT_STEP_TARGET_HEART_RATE) {
                     lo = bpm(step.targetValueLow);
                     hi = bpm(step.targetValueHigh);
